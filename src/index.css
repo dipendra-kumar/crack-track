@@ -1,16 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --color-background: #ffffff;
-  --color-foreground: #0f172a;
-  --color-muted: #f1f5f9;
-  --color-muted-foreground: #64748b;
-  --color-border: #e2e8f0;
-  --color-primary: #3b82f6;
-  --color-primary-foreground: #ffffff;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
@@ -18,10 +13,64 @@
   --radius-2xl: 1.25rem;
 }
 
+:root {
+  --ct-bg-page: #f8fafc;
+  --ct-bg-surface: #ffffff;
+  --ct-bg-hover: #f8fafc;
+  --ct-bg-active: #f1f5f9;
+  --ct-bg-problem-hover: #eef2f7;
+  --ct-bg-input: #f8fafc;
+  --ct-bg-badge: #f1f5f9;
+
+  --ct-border: #e2e8f0;
+  --ct-border-active: #cbd5e1;
+  --ct-border-hover: #94a3b8;
+
+  --ct-text-primary: #0f172a;
+  --ct-text-secondary: #475569;
+  --ct-text-muted: #94a3b8;
+  --ct-text-faint: #cbd5e1;
+  --ct-text-body: #1e293b;
+  --ct-text-detail: #64748b;
+
+  --ct-scrollbar-thumb: #cbd5e1;
+  --ct-scrollbar-hover: #94a3b8;
+
+  --ct-progress-empty: #cbd5e1;
+  --ct-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.dark {
+  --ct-bg-page: #0f172a;
+  --ct-bg-surface: #1e293b;
+  --ct-bg-hover: #1e293b;
+  --ct-bg-active: #334155;
+  --ct-bg-problem-hover: #2d3a4d;
+  --ct-bg-input: #1e293b;
+  --ct-bg-badge: #334155;
+
+  --ct-border: #334155;
+  --ct-border-active: #475569;
+  --ct-border-hover: #64748b;
+
+  --ct-text-primary: #f1f5f9;
+  --ct-text-secondary: #94a3b8;
+  --ct-text-muted: #64748b;
+  --ct-text-faint: #475569;
+  --ct-text-body: #e2e8f0;
+  --ct-text-detail: #94a3b8;
+
+  --ct-scrollbar-thumb: #475569;
+  --ct-scrollbar-hover: #64748b;
+
+  --ct-progress-empty: #475569;
+  --ct-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background: #f8fafc;
-  color: #0f172a;
+  background: var(--ct-bg-page);
+  color: var(--ct-text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -33,9 +82,9 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--ct-scrollbar-thumb);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--ct-scrollbar-hover);
 }

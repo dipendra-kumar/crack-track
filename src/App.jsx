@@ -91,7 +91,7 @@ export default function App() {
 
   if (!loaded) {
     return (
-      <div className="h-screen flex items-center justify-center text-[#94a3b8]">
+      <div className="h-screen flex items-center justify-center text-[var(--ct-text-muted)]" style={{ background: "var(--ct-bg-page)" }}>
         Loading tracker...
       </div>
     );

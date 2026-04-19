@@ -46,23 +46,23 @@ export default function Sidebar({
   };
 
   return (
-    <aside className="w-[280px] min-w-[280px] h-screen bg-white border-r border-[#e2e8f0] flex flex-col">
+    <aside className="w-[280px] min-w-[280px] h-screen bg-[var(--ct-bg-surface)] border-r border-[var(--ct-border)] flex flex-col">
       {/* Course Switcher */}
-      <div className="px-4 pt-4 pb-3 border-b border-[#e2e8f0]">
+      <div className="px-4 pt-4 pb-3 border-b border-[var(--ct-border)]">
         <div className="relative">
           <button
             onClick={() => setSwitcherOpen(!switcherOpen)}
-            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-[#f8fafc] border border-[#e2e8f0] hover:border-[#cbd5e1] hover:bg-[#f1f5f9] transition-all cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-[var(--ct-bg-input)] border border-[var(--ct-border)] hover:border-[var(--ct-border-active)] hover:bg-[var(--ct-bg-active)] transition-all cursor-pointer"
           >
             {currentCourse && (
               <>
-                <currentCourse.icon className="w-4 h-4 text-[#475569] shrink-0" strokeWidth={1.5} />
-                <span className="flex-1 text-[14px] font-semibold text-[#0f172a] text-left truncate">
+                <currentCourse.icon className="w-4 h-4 text-[var(--ct-text-secondary)] shrink-0" strokeWidth={1.5} />
+                <span className="flex-1 text-[14px] font-semibold text-[var(--ct-text-primary)] text-left truncate">
                   {currentCourse.label}
                 </span>
                 <ChevronDown
                   className={cn(
-                    "w-3.5 h-3.5 text-[#94a3b8] transition-transform shrink-0",
+                    "w-3.5 h-3.5 text-[var(--ct-text-muted)] transition-transform shrink-0",
                     switcherOpen && "rotate-180"
                   )}
                   strokeWidth={2}
@@ -74,7 +74,7 @@ export default function Sidebar({
           {switcherOpen && (
             <>
               <div className="fixed inset-0 z-40" onClick={() => setSwitcherOpen(false)} />
-              <div className="absolute top-full left-0 right-0 mt-1.5 bg-white rounded-lg border border-[#e2e8f0] shadow-xl z-50 overflow-hidden py-1">
+              <div className="absolute top-full left-0 right-0 mt-1.5 bg-[var(--ct-bg-surface)] rounded-lg border border-[var(--ct-border)] z-50 overflow-hidden py-1" style={{ boxShadow: "var(--ct-shadow)" }}>
                 {COURSE_OPTIONS.map((course) => (
                   <button
                     key={course.id}
@@ -84,13 +84,13 @@ export default function Sidebar({
                     }}
                     className={cn(
                       "w-full flex items-center gap-2.5 px-3.5 py-2.5 transition-colors cursor-pointer",
-                      activeCourse === course.id ? "bg-[#e2e8f0]" : "hover:bg-[#f1f5f9]"
+                      activeCourse === course.id ? "bg-[var(--ct-bg-active)]" : "hover:bg-[var(--ct-bg-hover)]"
                     )}
                   >
-                    <course.icon className="w-4 h-4 text-[#475569] shrink-0" strokeWidth={1.5} />
+                    <course.icon className="w-4 h-4 text-[var(--ct-text-secondary)] shrink-0" strokeWidth={1.5} />
                     <span className={cn(
                       "flex-1 text-[13px] text-left",
-                      activeCourse === course.id ? "font-semibold text-[#0f172a]" : "font-medium text-[#475569]"
+                      activeCourse === course.id ? "font-semibold text-[var(--ct-text-primary)]" : "font-medium text-[var(--ct-text-secondary)]"
                     )}>
                       {course.full}
                     </span>
@@ -104,7 +104,7 @@ export default function Sidebar({
 
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto p-4">
-        <p className="text-[10px] font-semibold text-[#94a3b8] uppercase tracking-[0.08em] px-3 mb-3">
+        <p className="text-[10px] font-semibold text-[var(--ct-text-muted)] uppercase tracking-[0.08em] px-3 mb-3">
           {activeCourse === "dsa" ? "Patterns" : "Phases"}
         </p>
         <div className="space-y-1">
@@ -121,12 +121,12 @@ export default function Sidebar({
                 className={cn(
                   "w-full flex items-center gap-3 px-3 py-3 rounded-lg text-left transition-all cursor-pointer",
                   isActive
-                    ? "bg-[#f1f5f9] text-[#0f172a]"
-                    : "text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]"
+                    ? "bg-[var(--ct-bg-active)] text-[var(--ct-text-primary)]"
+                    : "text-[var(--ct-text-secondary)] hover:bg-[var(--ct-bg-hover)] hover:text-[var(--ct-text-primary)]"
                 )}
               >
                 {PhaseIcon && (
-                  <PhaseIcon className="w-4 h-4 shrink-0 text-[#64748b]" strokeWidth={1.5} />
+                  <PhaseIcon className="w-4 h-4 shrink-0 text-[var(--ct-text-detail)]" strokeWidth={1.5} />
                 )}
                 <span
                   className={cn(
@@ -139,7 +139,7 @@ export default function Sidebar({
                 <span
                   className={cn(
                     "text-[11px] font-mono tabular-nums shrink-0",
-                    allDone ? "text-[#22c55e] font-semibold" : "text-[#94a3b8]"
+                    allDone ? "text-[#22c55e] font-semibold" : "text-[var(--ct-text-muted)]"
                   )}
                 >
                   {done}/{total}
@@ -151,28 +151,28 @@ export default function Sidebar({
       </nav>
 
       {/* Resources link + Footer */}
-      <div className="border-t border-[#e2e8f0]">
+      <div className="border-t border-(--ct-border)">
         <button
           onClick={() => onViewSelect("resources")}
           className={cn(
             "w-full flex items-center gap-3 px-7 py-3.5 text-left transition-all cursor-pointer",
             activeView === "resources"
-              ? "bg-[#f1f5f9] text-[#0f172a]"
-              : "text-[#475569] hover:bg-[#f8fafc] hover:text-[#0f172a]"
+              ? "bg-(--ct-bg-active) text-(--ct-text-primary)"
+              : "text-(--ct-text-secondary) hover:bg-(--ct-bg-hover) hover:text-(--ct-text-primary)"
           )}
         >
-          <BookOpen className="w-4 h-4 shrink-0 text-[#64748b]" strokeWidth={1.5} />
+          <BookOpen className="w-4 h-4 shrink-0 text-(--ct-text-detail)" strokeWidth={1.5} />
           <span
             className={cn(
               "text-[13px]",
               activeView === "resources" ? "font-semibold" : "font-medium"
             )}
           >
-            Resources
+          Recommended Resources
           </span>
         </button>
-        <div className="px-7 py-3 border-t border-[#e2e8f0]">
-          <p className="text-[11px] text-[#94a3b8]">&copy; {new Date().getFullYear()} Dipendra Kumar Bhatt</p>
+        <div className="px-7 py-3 border-t border-(--ct-border)">
+          <p className="text-[11px] text-(--ct-text-muted)">&copy; {new Date().getFullYear()} Dipendra Kumar Bhatt</p>
         </div>
       </div>
     </aside>
