@@ -1,9 +1,9 @@
 import { useState } from "react";
 import {
-  ChevronDown, Code2, Server, BookOpen, X,
+  ChevronDown, Code2, Server, BookOpen, X, CircleCheckBig,
   Layers, Settings, Database, Network, Building2, FileText, Rocket,
   LayoutList, Hash, RotateCcw, Link, Rows3, GitFork, Mountain, Waypoints,
-  Search, Lightbulb, Target, Puzzle,
+  Search, Lightbulb, Target, Puzzle, Zap, ScrollText, Map, ChevronRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +18,12 @@ const COURSE_OPTIONS = [
   { id: "system-design", label: "System Design", icon: Server, full: "System Design" },
 ];
 
+const PRACTICE_SET_ICONS = {
+  blind75: Zap,
+  strivers: ScrollText,
+  neetcode150: Target,
+};
+
 export default function Sidebar({
   activeCourse,
   onCourseChange,
@@ -27,9 +33,15 @@ export default function Sidebar({
   progress,
   mobileOpen,
   onMobileClose,
+  practiceSets = [],
 }) {
   const [switcherOpen, setSwitcherOpen] = useState(false);
+  const [expandedSets, setExpandedSets] = useState({});
   const currentCourse = COURSE_OPTIONS.find((c) => c.id === activeCourse);
+
+  const toggleSet = (setId) => {
+    setExpandedSets((prev) => ({ ...prev, [setId]: !prev[setId] }));
+  };
 
   const getPhaseCompletion = (phase) => {
     let total = 0;
@@ -139,9 +151,11 @@ export default function Sidebar({
                     : "text-[var(--ct-text-secondary)] hover:bg-[var(--ct-bg-hover)] hover:text-[var(--ct-text-primary)]"
                 )}
               >
-                {PhaseIcon && (
+                {allDone ? (
+                  <CircleCheckBig className="w-4 h-4 shrink-0 text-[#22c55e]" strokeWidth={1.5} />
+                ) : PhaseIcon ? (
                   <PhaseIcon className="w-4 h-4 shrink-0 text-[var(--ct-text-detail)]" strokeWidth={1.5} />
-                )}
+                ) : null}
                 <span
                   className={cn(
                     "flex-1 text-[13px] truncate leading-tight",
@@ -162,6 +176,122 @@ export default function Sidebar({
             );
           })}
         </div>
+
+        {/* Roadmap button — DSA only */}
+        {activeCourse === "dsa" && (
+          <div className="mt-4">
+            <button
+              onClick={() => onViewSelect("roadmap")}
+              className={cn(
+                "w-full flex items-center gap-3 px-3 py-3 rounded-lg text-left transition-all duration-150 cursor-pointer",
+                activeView === "roadmap"
+                  ? "bg-[var(--ct-bg-active)] text-[var(--ct-text-primary)]"
+                  : "text-[var(--ct-text-secondary)] hover:bg-[var(--ct-bg-hover)] hover:text-[var(--ct-text-primary)]"
+              )}
+            >
+              <Map className="w-4 h-4 shrink-0 text-[var(--ct-text-detail)]" strokeWidth={1.5} />
+              <span className={cn(
+                "flex-1 text-[13px] truncate leading-tight",
+                activeView === "roadmap" ? "font-semibold" : "font-medium"
+              )}>
+                Roadmap
+              </span>
+            </button>
+          </div>
+        )}
+
+        {/* Practice Sets — DSA only */}
+        {practiceSets.length > 0 && (
+          <div className="mt-5">
+            <p className="text-[10px] font-semibold text-[var(--ct-text-muted)] uppercase tracking-[0.08em] px-3 mb-3">
+              Practice Sets
+            </p>
+            <div className="space-y-1">
+              {practiceSets.map((set) => {
+                const isExpanded = expandedSets[set.id];
+                const SetIcon = PRACTICE_SET_ICONS[set.id] || Target;
+                const setDone = set.phases.reduce((acc, p) => {
+                  const { done } = getPhaseCompletion(p);
+                  return acc + done;
+                }, 0);
+                const setTotal = set.phases.reduce((acc, p) => {
+                  const { total } = getPhaseCompletion(p);
+                  return acc + total;
+                }, 0);
+                const allSetDone = setDone === setTotal && setTotal > 0;
+
+                return (
+                  <div key={set.id}>
+                    <button
+                      onClick={() => toggleSet(set.id)}
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all duration-150 cursor-pointer text-[var(--ct-text-secondary)] hover:bg-[var(--ct-bg-hover)] hover:text-[var(--ct-text-primary)]"
+                    >
+                      <ChevronRight
+                        className={cn(
+                          "w-3.5 h-3.5 shrink-0 text-[var(--ct-text-muted)] transition-transform duration-200",
+                          isExpanded && "rotate-90"
+                        )}
+                        strokeWidth={2}
+                      />
+                      {allSetDone ? (
+                        <CircleCheckBig className="w-4 h-4 shrink-0 text-[#22c55e]" strokeWidth={1.5} />
+                      ) : (
+                        <SetIcon className="w-4 h-4 shrink-0 text-[var(--ct-text-detail)]" strokeWidth={1.5} />
+                      )}
+                      <span className="flex-1 text-[13px] font-medium truncate leading-tight">
+                        {set.label}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-[11px] font-mono tabular-nums shrink-0",
+                          allSetDone ? "text-[#22c55e] font-semibold" : "text-[var(--ct-text-muted)]"
+                        )}
+                      >
+                        {setDone}/{setTotal}
+                      </span>
+                    </button>
+
+                    {isExpanded && (
+                      <div className="ml-3 pl-3 border-l border-[var(--ct-border)] space-y-0.5 mt-0.5 mb-1">
+                        {set.phases.map((phase) => {
+                          const { done, total } = getPhaseCompletion(phase);
+                          const isActive = activeView === phase.id;
+                          const allDone = done === total && total > 0;
+
+                          return (
+                            <button
+                              key={phase.id}
+                              onClick={() => onViewSelect(phase.id)}
+                              className={cn(
+                                "w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left transition-all duration-150 cursor-pointer text-[12px]",
+                                isActive
+                                  ? "bg-[var(--ct-bg-active)] text-[var(--ct-text-primary)] font-semibold"
+                                  : "text-[var(--ct-text-secondary)] hover:bg-[var(--ct-bg-hover)] hover:text-[var(--ct-text-primary)] font-medium"
+                              )}
+                            >
+                              {allDone && (
+                                <CircleCheckBig className="w-3 h-3 shrink-0 text-[#22c55e]" strokeWidth={1.5} />
+                              )}
+                              <span className="flex-1 truncate leading-tight">{phase.title}</span>
+                              <span
+                                className={cn(
+                                  "text-[10px] font-mono tabular-nums shrink-0",
+                                  allDone ? "text-[#22c55e] font-semibold" : "text-[var(--ct-text-muted)]"
+                                )}
+                              >
+                                {done}/{total}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Resources link + Footer */}

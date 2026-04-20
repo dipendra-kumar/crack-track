@@ -7,12 +7,13 @@ import {
   CircleDot,
   CircleCheckBig,
   ExternalLink,
-  Sun, Moon, Menu,
+  Sun, Moon, Menu, Search, Flame,
   Layers, Settings, Database, Network, Building2, FileText, Rocket,
   LayoutList, Hash, RotateCcw, Link, Rows3, GitFork, Mountain, Waypoints,
-  Search, Lightbulb, Target, Puzzle,
+  Lightbulb, Target, Puzzle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import MilestoneBanner from "@/components/MilestoneBanner";
 
 const ICON_MAP = {
   Layers, Settings, Database, Network, Building2, FileText, Rocket,
@@ -172,6 +173,9 @@ export default function TrackerContent({
   onResetAll,
   courseLabel,
   onMenuToggle,
+  onSearchOpen,
+  streak,
+  courseId,
 }) {
   const { theme, setTheme, resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
@@ -209,8 +213,8 @@ export default function TrackerContent({
   return (
     <main className="flex-1 flex flex-col overflow-hidden">
       {/* Fixed top bar — full width */}
-      <div className="shrink-0 bg-[var(--ct-bg-surface)] border-b border-[var(--ct-border)] px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="shrink-0 bg-[var(--ct-bg-surface)] border-b border-[var(--ct-border)] px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {/* Hamburger — mobile only */}
           <button
             onClick={onMenuToggle}
@@ -223,7 +227,35 @@ export default function TrackerContent({
           </h1>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Streak */}
+          {streak && streak.count > 0 && (
+            <div
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--ct-border)] text-[12px] font-semibold tabular-nums"
+              title={`${streak.count} day streak${streak.activeToday ? " (active today)" : ""}`}
+            >
+              <Flame
+                className={cn(
+                  "w-3.5 h-3.5",
+                  streak.activeToday ? "text-orange-500" : "text-[var(--ct-text-muted)]"
+                )}
+                strokeWidth={1.5}
+              />
+              <span className={streak.activeToday ? "text-orange-500" : "text-[var(--ct-text-muted)]"}>
+                {streak.count}
+              </span>
+            </div>
+          )}
+
+          {/* Search */}
+          <button
+            onClick={onSearchOpen}
+            className="p-2 rounded-lg border border-[var(--ct-border)] hover:bg-[var(--ct-bg-active)] transition-all duration-150 cursor-pointer group"
+            title="Search (Ctrl+K or /)"
+          >
+            <Search className="w-4 h-4 text-[var(--ct-text-muted)] group-hover:text-[var(--ct-text-secondary)] transition-colors duration-150" strokeWidth={1.5} />
+          </button>
+
           {/* Theme toggle */}
           <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -238,7 +270,7 @@ export default function TrackerContent({
           </button>
 
           {/* Progress pill */}
-          <div className="bg-[var(--ct-bg-input)] border border-[var(--ct-border)] rounded-lg px-3 sm:px-5 py-2 sm:py-2.5 min-w-[140px] sm:min-w-[200px]">
+          <div className="bg-[var(--ct-bg-input)] border border-[var(--ct-border)] rounded-lg px-3 sm:px-5 py-2 sm:py-2.5 min-w-[120px] sm:min-w-[200px]">
             <div className="rounded-full h-[5px] sm:h-[6px] overflow-hidden" style={{ backgroundColor: "var(--ct-progress-empty)" }}>
               <div
                 className="h-full rounded-full transition-all duration-700 ease-out"
@@ -266,6 +298,9 @@ export default function TrackerContent({
       {/* Scrollable content */}
       <div className="flex-1 overflow-y-auto">
         <div className="max-w-[860px] mx-auto px-4 sm:px-10 py-5 sm:py-8">
+          {/* Milestone Banner */}
+          <MilestoneBanner pct={pct} courseId={courseId} />
+
           {/* Phase Header — title left, progress pill right */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-0 mb-5 sm:mb-6">
             <div className="flex items-center gap-3">
