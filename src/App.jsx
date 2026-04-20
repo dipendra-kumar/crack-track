@@ -49,10 +49,21 @@ export default function App() {
 
   const [activeTopicId, setActiveTopicId] = useState(null);
   const [loaded, setLoaded] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     setLoaded(true);
   }, []);
+
+  // Lock body scroll when mobile sidebar is open
+  useEffect(() => {
+    if (sidebarOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [sidebarOpen]);
 
   useEffect(() => {
     try {
@@ -107,11 +118,18 @@ export default function App() {
         onViewSelect={(id) => {
           setActiveView(id);
           setActiveTopicId(null);
+          setSidebarOpen(false);
         }}
         progress={progress}
+        mobileOpen={sidebarOpen}
+        onMobileClose={() => setSidebarOpen(false)}
       />
       {isResourcesView ? (
-        <ResourcesView resources={data.resources} courseLabel={data.label} />
+        <ResourcesView
+          resources={data.resources}
+          courseLabel={data.label}
+          onMenuToggle={() => setSidebarOpen(true)}
+        />
       ) : (
         <TrackerContent
           phase={activePhase}
@@ -122,6 +140,7 @@ export default function App() {
           onTopicSelect={setActiveTopicId}
           onResetAll={resetAll}
           courseLabel={data.label}
+          onMenuToggle={() => setSidebarOpen(true)}
         />
       )}
     </div>

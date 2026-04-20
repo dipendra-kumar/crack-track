@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useTheme } from "next-themes";
 import {
   ChevronDown,
@@ -6,7 +7,7 @@ import {
   CircleDot,
   CircleCheckBig,
   ExternalLink,
-  Sun, Moon,
+  Sun, Moon, Menu,
   Layers, Settings, Database, Network, Building2, FileText, Rocket,
   LayoutList, Hash, RotateCcw, Link, Rows3, GitFork, Mountain, Waypoints,
   Search, Lightbulb, Target, Puzzle,
@@ -34,31 +35,66 @@ const STATUS_OPTIONS = [
 function StatusDropdown({ status, onChangeStatus, compact = false }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+  const btnRef = useRef(null);
+  const [dropdownPos, setDropdownPos] = useState({ top: 0, left: 0, width: 0 });
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
   const current = STATUS_OPTIONS.find((s) => s.value === status) || STATUS_OPTIONS[0];
   const CurrentIcon = current.icon;
   const activeColor = isDark ? current.darkColor : current.color;
 
+  const updatePosition = () => {
+    if (btnRef.current) {
+      const rect = btnRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const dropdownHeight = 130;
+      const placeAbove = spaceBelow < dropdownHeight && rect.top > dropdownHeight;
+      setDropdownPos({
+        top: placeAbove ? rect.top - dropdownHeight - 4 : rect.bottom + 6,
+        left: rect.left,
+        width: Math.max(rect.width, 140),
+      });
+    }
+  };
+
   useEffect(() => {
     if (!open) return;
-    const handler = (e) => {
-      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    const handleClick = (e) => {
+      if (
+        ref.current &&
+        !ref.current.contains(e.target) &&
+        btnRef.current &&
+        !btnRef.current.contains(e.target)
+      ) {
+        setOpen(false);
+      }
     };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    const handleScroll = () => setOpen(false);
+    document.addEventListener("mousedown", handleClick);
+    document.addEventListener("scroll", handleScroll, true);
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+      document.removeEventListener("scroll", handleScroll, true);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (open) updatePosition();
   }, [open]);
 
   return (
-    <div className="relative" ref={ref}>
+    <>
       <button
+        ref={btnRef}
         onClick={(e) => {
           e.stopPropagation();
           setOpen(!open);
         }}
         className={cn(
-          "flex items-center gap-1.5 rounded-md border transition-all cursor-pointer select-none",
-          compact ? "px-1.5 py-1" : "px-2.5 py-1.5"
+          "flex items-center gap-1.5 rounded-md border transition-all duration-150 cursor-pointer select-none",
+          compact ? "px-1.5 py-1" : "px-2 py-1 sm:px-2.5 sm:py-1.5"
         )}
         style={{
           backgroundColor: isDark ? current.darkBg : current.bg,
@@ -67,37 +103,62 @@ function StatusDropdown({ status, onChangeStatus, compact = false }) {
         }}
       >
         <CurrentIcon size={compact ? 13 : 14} strokeWidth={1.5} />
-        {!compact && <span className="text-[12px] font-medium">{current.label}</span>}
-        <ChevronDown size={compact ? 10 : 12} strokeWidth={2} className="opacity-50" />
+        {!compact && <span className="text-[12px] font-medium hidden sm:inline">{current.label}</span>}
+        <ChevronDown
+          size={compact ? 10 : 12}
+          strokeWidth={2}
+          className={cn("opacity-50 transition-transform duration-200", open && "rotate-180")}
+        />
       </button>
-
-      {open && (
-        <div className="absolute top-full left-0 mt-1.5 bg-[var(--ct-bg-surface)] rounded-lg border border-[var(--ct-border)] z-50 py-1 min-w-[140px]" style={{ boxShadow: "var(--ct-shadow)" }}>
-          {STATUS_OPTIONS.map((opt) => {
-            const OptIcon = opt.icon;
-            const isActive = opt.value === status;
-            return (
-              <button
-                key={opt.value}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onChangeStatus(opt.value);
-                  setOpen(false);
-                }}
-                className={cn(
-                  "w-full flex items-center gap-2.5 px-3 py-2 text-left transition-colors cursor-pointer",
-                  isActive ? "bg-[var(--ct-bg-active)]" : "hover:bg-[var(--ct-bg-hover)]"
-                )}
-              >
-                <OptIcon size={14} strokeWidth={1.5} style={{ color: opt.color }} />
-                <span className="text-[13px] font-medium text-[var(--ct-text-body)]">{opt.label}</span>
-                {isActive && <div className="w-1.5 h-1.5 rounded-full ml-auto" style={{ backgroundColor: opt.color }} />}
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
+      {open &&
+        createPortal(
+          <div
+            ref={ref}
+            className="bg-[var(--ct-bg-surface)] rounded-lg border border-[var(--ct-border)] z-[9999] py-1 min-w-[140px] animate-scale-in shadow-lg"
+            style={{
+              position: "fixed",
+              top: dropdownPos.top,
+              left: dropdownPos.left,
+              minWidth: dropdownPos.width,
+              boxShadow: "var(--ct-shadow)",
+            }}
+          >
+            {STATUS_OPTIONS.map((opt) => {
+              const OptIcon = opt.icon;
+              const isActive = opt.value === status;
+              const activeBg = isDark ? opt.darkBg : opt.bg;
+              return (
+                <button
+                  key={opt.value}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onChangeStatus(opt.value);
+                    setOpen(false);
+                  }}
+                  className={cn(
+                    "w-full flex items-center gap-2.5 px-3 py-2 text-left transition-colors duration-150 cursor-pointer",
+                    isActive
+                      ? "bg-[var(--ct-bg-active)]"
+                      : isDark
+                        ? "hover:bg-slate-800"
+                        : "hover:bg-blue-50"
+                  )}
+                  style={
+                    isActive
+                      ? { backgroundColor: activeBg }
+                      : { }
+                  }
+                >
+                  <OptIcon size={14} strokeWidth={1.5} style={{ color: opt.color }} />
+                  <span className="text-[13px] font-medium text-[var(--ct-text-body)]">{opt.label}</span>
+                  {isActive && <div className="w-1.5 h-1.5 rounded-full ml-auto" style={{ backgroundColor: opt.color }} />}
+                </button>
+              );
+            })}
+          </div>,
+          document.body
+        )}
+    </>
   );
 }
 
@@ -110,6 +171,7 @@ export default function TrackerContent({
   onTopicSelect,
   onResetAll,
   courseLabel,
+  onMenuToggle,
 }) {
   const { theme, setTheme, resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
@@ -147,72 +209,81 @@ export default function TrackerContent({
   return (
     <main className="flex-1 flex flex-col overflow-hidden">
       {/* Fixed top bar — full width */}
-      <div className="shrink-0 bg-[var(--ct-bg-surface)] border-b border-[var(--ct-border)] px-8 py-4 flex items-center justify-between">
-        <h1 className="text-[20px] font-bold tracking-tight text-[var(--ct-text-primary)]">
-          {courseLabel}
-        </h1>
+      <div className="shrink-0 bg-[var(--ct-bg-surface)] border-b border-[var(--ct-border)] px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          {/* Hamburger — mobile only */}
+          <button
+            onClick={onMenuToggle}
+            className="md:hidden p-1.5 -ml-1 rounded-lg hover:bg-[var(--ct-bg-active)] transition-colors duration-150 cursor-pointer shrink-0"
+          >
+            <Menu className="w-5 h-5 text-[var(--ct-text-secondary)]" strokeWidth={1.5} />
+          </button>
+          <h1 className="text-[16px] sm:text-[20px] font-bold tracking-tight text-[var(--ct-text-primary)] truncate">
+            {courseLabel}
+          </h1>
+        </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {/* Theme toggle */}
           <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="p-2 rounded-lg border border-[var(--ct-border)] hover:bg-[var(--ct-bg-active)] transition-colors cursor-pointer"
+            className="p-2 rounded-lg border border-[var(--ct-border)] hover:bg-[var(--ct-bg-active)] transition-all duration-150 cursor-pointer group"
             title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           >
             {theme === "dark" ? (
-              <Sun className="w-4 h-4 text-[var(--ct-text-muted)]" strokeWidth={1.5} />
+              <Sun className="w-4 h-4 text-[var(--ct-text-muted)] group-hover:rotate-45 transition-transform duration-300" strokeWidth={1.5} />
             ) : (
-              <Moon className="w-4 h-4 text-[var(--ct-text-muted)]" strokeWidth={1.5} />
+              <Moon className="w-4 h-4 text-[var(--ct-text-muted)] group-hover:-rotate-12 transition-transform duration-300" strokeWidth={1.5} />
             )}
           </button>
 
           {/* Progress pill */}
-          <div className="bg-[var(--ct-bg-input)] border border-[var(--ct-border)] rounded-lg px-5 py-2.5 min-w-[200px]">
-          <div className="rounded-full h-[6px] overflow-hidden" style={{ backgroundColor: "var(--ct-progress-empty)" }}>
-            <div
-              className="h-full rounded-full transition-all duration-500"
-              style={{
-                width: `${pct}%`,
-                background: pct === 100 ? "#16a34a" : "linear-gradient(90deg, #3b82f6, #8b5cf6)",
-              }}
-            />
+          <div className="bg-[var(--ct-bg-input)] border border-[var(--ct-border)] rounded-lg px-3 sm:px-5 py-2 sm:py-2.5 min-w-[140px] sm:min-w-[200px]">
+            <div className="rounded-full h-[5px] sm:h-[6px] overflow-hidden" style={{ backgroundColor: "var(--ct-progress-empty)" }}>
+              <div
+                className="h-full rounded-full transition-all duration-700 ease-out"
+                style={{
+                  width: `${pct}%`,
+                  background: pct === 100 ? "#16a34a" : "linear-gradient(90deg, #3b82f6, #8b5cf6)",
+                }}
+              />
+            </div>
+            <div className="flex items-center justify-between mt-1.5 sm:mt-2">
+              <span className="text-[10px] sm:text-[11px] text-[var(--ct-text-detail)] font-mono">
+                {doneCount}/{totalCount}
+              </span>
+              <span
+                className="text-[11px] sm:text-[13px] font-bold font-mono transition-colors duration-300"
+                style={{ color: pct === 100 ? "#16a34a" : "#3b82f6" }}
+              >
+                {pct}%
+              </span>
+            </div>
           </div>
-          <div className="flex items-center justify-between mt-2">
-            <span className="text-[11px] text-[var(--ct-text-detail)] font-mono">
-              {doneCount}/{totalCount} completed
-            </span>
-            <span
-              className="text-[13px] font-bold font-mono"
-              style={{ color: pct === 100 ? "#16a34a" : "#3b82f6" }}
-            >
-              {pct}%
-            </span>
-          </div>
-        </div>
         </div>
       </div>
 
       {/* Scrollable content */}
       <div className="flex-1 overflow-y-auto">
-        <div className="max-w-[860px] mx-auto px-10 py-8">
+        <div className="max-w-[860px] mx-auto px-4 sm:px-10 py-5 sm:py-8">
           {/* Phase Header — title left, progress pill right */}
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-0 mb-5 sm:mb-6">
             <div className="flex items-center gap-3">
               {PhaseIcon && (
                 <div
-                  className="w-9 h-9 rounded-lg flex items-center justify-center"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center shrink-0"
                   style={{ backgroundColor: phase.color + "12" }}
                 >
-                  <PhaseIcon className="w-[18px] h-[18px]" style={{ color: phase.color }} strokeWidth={1.5} />
+                  <PhaseIcon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" style={{ color: phase.color }} strokeWidth={1.5} />
                 </div>
               )}
-              <h2 className="text-[18px] font-semibold text-[var(--ct-text-primary)]">{phase.title}</h2>
+              <h2 className="text-[16px] sm:text-[18px] font-semibold text-[var(--ct-text-primary)]">{phase.title}</h2>
             </div>
 
-            <div className="bg-[var(--ct-bg-input)] border border-[var(--ct-border)] rounded-lg px-4 py-2 min-w-[170px]">
-              <div className="rounded-full h-[5px] overflow-hidden" style={{ backgroundColor: "var(--ct-progress-empty)" }}>
+            <div className="bg-[var(--ct-bg-input)] border border-[var(--ct-border)] rounded-lg px-3 sm:px-4 py-2 min-w-[140px] sm:min-w-[170px] self-stretch sm:self-auto">
+              <div className="rounded-full h-[4px] sm:h-[5px] overflow-hidden" style={{ backgroundColor: "var(--ct-progress-empty)" }}>
                 <div
-                  className="h-full rounded-full transition-all duration-300"
+                  className="h-full rounded-full transition-all duration-500 ease-out"
                   style={{ width: `${phasePct}%`, backgroundColor: phase.color }}
                 />
               </div>
@@ -220,7 +291,7 @@ export default function TrackerContent({
                 <span className="text-[10px] text-[var(--ct-text-detail)] font-mono">
                   {phaseDone}/{phaseItems.length} completed
                 </span>
-                <span className="text-[12px] font-bold font-mono" style={{ color: phase.color }}>
+                <span className="text-[11px] sm:text-[12px] font-bold font-mono" style={{ color: phase.color }}>
                   {phasePct}%
                 </span>
               </div>
@@ -238,7 +309,7 @@ export default function TrackerContent({
                   key={topic.id}
                   ref={(el) => (topicRefs.current[topic.id] = el)}
                   className={cn(
-                    "rounded-lg bg-[var(--ct-bg-surface)] transition-all border",
+                    "rounded-lg bg-[var(--ct-bg-surface)] transition-all duration-200 border",
                     isExpanded
                       ? "border-[var(--ct-border-active)] shadow-sm"
                       : "border-[var(--ct-border)] hover:border-[var(--ct-border-hover)]"
@@ -246,7 +317,7 @@ export default function TrackerContent({
                 >
                   <div
                     onClick={() => onTopicSelect(isExpanded ? null : topic.id)}
-                    className="flex items-center px-5 py-4 gap-4 cursor-pointer hover:bg-[var(--ct-bg-active)] transition-colors rounded-lg"
+                    className="flex items-center px-3 sm:px-5 py-3 sm:py-4 gap-2.5 sm:gap-4 cursor-pointer hover:bg-[var(--ct-bg-active)] transition-colors duration-150 rounded-lg"
                   >
                     <StatusDropdown
                       status={status}
@@ -254,7 +325,7 @@ export default function TrackerContent({
                     />
                     <span
                       className={cn(
-                        "flex-1 text-[15px] font-medium leading-snug",
+                        "flex-1 text-[13px] sm:text-[15px] font-medium leading-snug min-w-0 truncate transition-colors duration-200",
                         status === "done"
                           ? "text-[var(--ct-text-muted)] line-through decoration-[var(--ct-text-faint)]"
                           : "text-[var(--ct-text-primary)]"
@@ -263,14 +334,14 @@ export default function TrackerContent({
                       {topic.title}
                     </span>
                     {topic.problems && (
-                      <span className="text-[11px] font-mono text-[var(--ct-text-muted)] bg-[var(--ct-bg-badge)] px-2.5 py-1 rounded-md font-medium">
+                      <span className="text-[10px] sm:text-[11px] font-mono text-[var(--ct-text-muted)] bg-[var(--ct-bg-badge)] px-2 sm:px-2.5 py-1 rounded-md font-medium shrink-0 transition-colors duration-300">
                         {topic.problems.filter((p) => progress[p.id] === "done").length}/
                         {topic.problems.length}
                       </span>
                     )}
                     <ChevronDown
                       className={cn(
-                        "w-4 h-4 text-[var(--ct-text-muted)] transition-transform shrink-0",
+                        "w-4 h-4 text-[var(--ct-text-muted)] transition-transform duration-200 shrink-0",
                         isExpanded && "rotate-180"
                       )}
                       strokeWidth={1.5}
@@ -278,25 +349,29 @@ export default function TrackerContent({
                   </div>
 
                   {isExpanded && (
-                    <div className="px-5 pb-6 pt-0">
-                      <div className="text-[14px] leading-[1.8] text-[var(--ct-text-secondary)] mb-6 pl-1">
+                    <div
+                      className="px-3 sm:px-5 pb-5 sm:pb-6 pt-0 animate-expand-down"
+                      style={{ overflow: 'visible', position: 'relative', zIndex: 1 }}
+                    >
+                      <div className="text-[13px] sm:text-[14px] leading-[1.8] text-[var(--ct-text-secondary)] mb-5 sm:mb-6 pl-1">
                         {topic.details}
                       </div>
 
                       {topic.problems && topic.problems.length > 0 && (
                         <div>
-                          <p className="text-[11px] font-semibold text-[var(--ct-text-muted)] uppercase tracking-[0.08em] mb-3 pl-1">
+                          <p className="text-[10px] sm:text-[11px] font-semibold text-[var(--ct-text-muted)] uppercase tracking-[0.08em] mb-3 pl-1">
                             Practice Problems
                           </p>
                           <div className="space-y-1">
-                            {topic.problems.map((problem) => {
+                            {topic.problems.map((problem, idx) => {
                               const pStatus = progress[problem.id] || "not_started";
                               const diff = DIFFICULTY_COLORS[problem.difficulty] || DIFFICULTY_COLORS.Medium;
                               const lcUrl = problem.url || null;
                               return (
                                 <div
                                   key={problem.id}
-                                  className="flex items-center gap-3 py-2.5 px-3 rounded-md hover:bg-[var(--ct-bg-problem-hover)] transition-all"
+                                  className="flex items-center gap-2 sm:gap-3 py-2 sm:py-2.5 px-2 sm:px-3 rounded-md hover:bg-[var(--ct-bg-problem-hover)] transition-all duration-150 animate-fade-in"
+                                  style={{ animationDelay: `${idx * 30}ms`, animationFillMode: "both" }}
                                 >
                                   <StatusDropdown
                                     status={pStatus}
@@ -309,7 +384,7 @@ export default function TrackerContent({
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       className={cn(
-                                        "flex-1 text-[14px] hover:underline",
+                                        "flex-1 text-[13px] sm:text-[14px] hover:underline min-w-0 truncate transition-colors duration-200",
                                         pStatus === "done" ? "text-[var(--ct-text-muted)] line-through" : "text-[var(--ct-text-body)]"
                                       )}
                                       onClick={(e) => e.stopPropagation()}
@@ -320,7 +395,7 @@ export default function TrackerContent({
                                   ) : (
                                     <span
                                       className={cn(
-                                        "flex-1 text-[14px]",
+                                        "flex-1 text-[13px] sm:text-[14px] min-w-0 truncate transition-colors duration-200",
                                         pStatus === "done" ? "text-[var(--ct-text-muted)] line-through" : "text-[var(--ct-text-body)]"
                                       )}
                                     >
@@ -328,7 +403,7 @@ export default function TrackerContent({
                                     </span>
                                   )}
                                   <span
-                                    className="text-[10px] font-semibold px-2.5 py-1 rounded-md"
+                                    className="text-[9px] sm:text-[10px] font-semibold px-2 sm:px-2.5 py-1 rounded-md shrink-0"
                                     style={{
                                       backgroundColor: isDark ? diff.darkBg : diff.bg,
                                       color: isDark ? diff.darkFg : diff.fg,
@@ -341,13 +416,13 @@ export default function TrackerContent({
                                       href={lcUrl}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="text-[11px] font-mono text-[var(--ct-text-muted)] hover:text-[#3b82f6] transition-colors min-w-[60px] text-right"
+                                      className="text-[10px] sm:text-[11px] font-mono text-[var(--ct-text-muted)] hover:text-[#3b82f6] transition-colors duration-150 min-w-[50px] sm:min-w-[60px] text-right hidden sm:block shrink-0"
                                       onClick={(e) => e.stopPropagation()}
                                     >
                                       {problem.source}
                                     </a>
                                   ) : (
-                                    <span className="text-[11px] font-mono text-[var(--ct-text-muted)] min-w-[60px] text-right">
+                                    <span className="text-[10px] sm:text-[11px] font-mono text-[var(--ct-text-muted)] min-w-[50px] sm:min-w-[60px] text-right hidden sm:block shrink-0">
                                       {problem.source}
                                     </span>
                                   )}
@@ -365,10 +440,10 @@ export default function TrackerContent({
           </div>
 
           {/* Reset */}
-          <div className="text-center mt-10 mb-12">
+          <div className="text-center mt-8 sm:mt-10 mb-10 sm:mb-12">
             <button
               onClick={onResetAll}
-              className="bg-transparent border-none text-[var(--ct-text-faint)] text-[12px] cursor-pointer px-5 py-2.5 hover:text-[var(--ct-text-detail)] transition-colors"
+              className="bg-transparent border-none text-[var(--ct-text-faint)] text-[12px] cursor-pointer px-5 py-2.5 hover:text-[var(--ct-text-detail)] transition-colors duration-200"
             >
               Reset all progress
             </button>
