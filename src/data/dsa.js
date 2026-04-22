@@ -467,5 +467,53 @@ export const DSA_PHASES = [
       },
     ],
   },
+  {
+    id: "dsa-phase13",
+    title: "Math & Geometry",
+    icon: "Calculator",
+    color: "#E67700",
+    topics: [
+      {
+        id: "dsa-p13t1",
+        title: "Basic Math",
+        details:
+          "Fundamental math operations for coding interviews. Modular arithmetic, integer overflow handling, GCD/LCM using Euclidean algorithm. Digit manipulation: extracting digits, reversing numbers, palindrome checks. Prime number detection and Sieve of Eratosthenes.",
+        problems: [
+          { id: "dsa-p13t1-q1", title: "Palindrome Number", difficulty: "Easy", source: "LC 9", url: "https://leetcode.com/problems/palindrome-number/" },
+          { id: "dsa-p13t1-q2", title: "Reverse Integer", difficulty: "Medium", source: "LC 7", url: "https://leetcode.com/problems/reverse-integer/" },
+          { id: "dsa-p13t1-q3", title: "Power of Three", difficulty: "Easy", source: "LC 326", url: "https://leetcode.com/problems/power-of-three/" },
+          { id: "dsa-p13t1-q4", title: "Happy Number", difficulty: "Easy", source: "LC 202", url: "https://leetcode.com/problems/happy-number/" },
+          { id: "dsa-p13t1-q5", title: "Plus One", difficulty: "Easy", source: "LC 66", url: "https://leetcode.com/problems/plus-one/" },
+          { id: "dsa-p13t1-q6", title: "Factorial Trailing Zeroes", difficulty: "Medium", source: "LC 172", url: "https://leetcode.com/problems/factorial-trailing-zeroes/" },
+        ],
+      },
+      {
+        id: "dsa-p13t2",
+        title: "Geometry",
+        details:
+          "Coordinate geometry and matrix operations. Rotating matrices (90/180/270 degrees), spiral traversal, detecting overlapping rectangles. Distance calculations, slope comparisons for collinear points. Set matrix zeroes, transpose operations.",
+        problems: [
+          { id: "dsa-p13t2-q1", title: "Rotate Image", difficulty: "Medium", source: "LC 48", url: "https://leetcode.com/problems/rotate-image/" },
+          { id: "dsa-p13t2-q2", title: "Spiral Matrix", difficulty: "Medium", source: "LC 54", url: "https://leetcode.com/problems/spiral-matrix/" },
+          { id: "dsa-p13t2-q3", title: "Set Matrix Zeroes", difficulty: "Medium", source: "LC 73", url: "https://leetcode.com/problems/set-matrix-zeroes/" },
+          { id: "dsa-p13t2-q4", title: "Max Points on a Line", difficulty: "Hard", source: "LC 149", url: "https://leetcode.com/problems/max-points-on-a-line/" },
+          { id: "dsa-p13t2-q5", title: "Rectangle Overlap", difficulty: "Easy", source: "LC 836", url: "https://leetcode.com/problems/rectangle-overlap/" },
+        ],
+      },
+      {
+        id: "dsa-p13t3",
+        title: "Random & Probability",
+        details:
+          "Reservoir sampling for random selection from streams. Fisher-Yates shuffle for uniform random permutations. Rejection sampling, weighted random selection. Randomized algorithms for optimization. Probability-based problems like Rand7 from Rand10.",
+        problems: [
+          { id: "dsa-p13t3-q1", title: "Shuffle an Array", difficulty: "Medium", source: "LC 384", url: "https://leetcode.com/problems/shuffle-an-array/" },
+          { id: "dsa-p13t3-q2", title: "Random Pick with Weight", difficulty: "Medium", source: "LC 528", url: "https://leetcode.com/problems/random-pick-with-weight/" },
+          { id: "dsa-p13t3-q3", title: "Linked List Random Node", difficulty: "Medium", source: "LC 382", url: "https://leetcode.com/problems/linked-list-random-node/" },
+          { id: "dsa-p13t3-q4", title: "Implement Rand10() Using Rand7()", difficulty: "Medium", source: "LC 470", url: "https://leetcode.com/problems/implement-rand10-using-rand7/" },
+          { id: "dsa-p13t3-q5", title: "Random Pick Index", difficulty: "Medium", source: "LC 398", url: "https://leetcode.com/problems/random-pick-index/" },
+        ],
+      },
+    ],
+  },
 ];
 

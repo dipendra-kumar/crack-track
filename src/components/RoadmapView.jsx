@@ -5,14 +5,14 @@ import {
   Circle, CircleDot, CircleCheckBig,
   Layers, Settings, Database, Network, Building2, FileText, Rocket,
   LayoutList, Hash, RotateCcw, Link, Rows3, GitFork, Mountain, Waypoints,
-  Lightbulb, Target, Puzzle,
+  Lightbulb, Target, Puzzle, Calculator,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ICON_MAP = {
   Layers, Settings, Database, Network, Building2, FileText, Rocket,
   LayoutList, Hash, RotateCcw, Link, Rows3, GitFork, Mountain, Waypoints,
-  Search, Lightbulb, Target, Puzzle,
+  Search, Lightbulb, Target, Puzzle, Calculator,
 };
 
 /*
@@ -40,7 +40,8 @@ const ROADMAP_LAYOUT = [
   { row: 5, col: 0, phaseId: "dsa-phase10" },   // Dynamic Programming
   { row: 5, col: 2, phaseId: "dsa-phase11" },   // Greedy Algorithms
   // Row 6 — mastery
-  { row: 6, col: 1, phaseId: "dsa-phase12" },   // Tries & Advanced Patterns
+  { row: 6, col: 0, phaseId: "dsa-phase12" },   // Tries & Advanced Patterns
+  { row: 6, col: 2, phaseId: "dsa-phase13" },   // Math & Geometry
 ];
 
 // Connections: [fromIndex, toIndex] in the layout array
@@ -54,6 +55,7 @@ const CONNECTIONS = [
   [7, 9], [8, 10],  // Graphs → DP, Binary Search → Greedy
   [7, 10],          // Graphs → Greedy
   [9, 11], [10, 11], // DP → Advanced, Greedy → Advanced
+  [9, 12], [10, 12], // DP → Math & Geometry, Greedy → Math & Geometry
 ];
 
 const DIFFICULTY_COLORS = {
