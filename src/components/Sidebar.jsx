@@ -4,13 +4,14 @@ import {
   Layers, Settings, Database, Network, Building2, FileText, Rocket,
   LayoutList, Hash, RotateCcw, Link, Rows3, GitFork, Mountain, Waypoints,
   Search, Lightbulb, Target, Puzzle, Zap, ScrollText, Map, ChevronRight,
+  Calculator, ArrowUpDown, Cpu,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ICON_MAP = {
   Layers, Settings, Database, Network, Building2, FileText, Rocket,
   LayoutList, Hash, RotateCcw, Link, Rows3, GitFork, Mountain, Waypoints,
-  Search, Lightbulb, Target, Puzzle,
+  Search, Lightbulb, Target, Puzzle, Calculator, ArrowUpDown, Cpu,
 };
 
 const COURSE_OPTIONS = [

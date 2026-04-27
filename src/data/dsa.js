@@ -451,20 +451,6 @@ export const DSA_PHASES = [
           { id: "dsa-p12t2-q6", title: "Minimum Number of Arrows to Burst Balloons", difficulty: "Medium", source: "LC 452", url: "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/" },
         ],
       },
-      {
-        id: "dsa-p12t3",
-        title: "Bit Manipulation",
-        details:
-          "AND, OR, XOR, NOT, left/right shift. XOR properties: a^a=0, a^0=a. Bit masking for subsets. Brian Kernighan's algorithm for counting set bits. Powers of 2 checks. Space-efficient flags and states.",
-        problems: [
-          { id: "dsa-p12t3-q1", title: "Single Number", difficulty: "Easy", source: "LC 136", url: "https://leetcode.com/problems/single-number/" },
-          { id: "dsa-p12t3-q2", title: "Number of 1 Bits", difficulty: "Easy", source: "LC 191", url: "https://leetcode.com/problems/number-of-1-bits/" },
-          { id: "dsa-p12t3-q3", title: "Counting Bits", difficulty: "Easy", source: "LC 338", url: "https://leetcode.com/problems/counting-bits/" },
-          { id: "dsa-p12t3-q4", title: "Missing Number", difficulty: "Easy", source: "LC 268", url: "https://leetcode.com/problems/missing-number/" },
-          { id: "dsa-p12t3-q5", title: "Reverse Bits", difficulty: "Easy", source: "LC 190", url: "https://leetcode.com/problems/reverse-bits/" },
-          { id: "dsa-p12t3-q6", title: "Sum of Two Integers", difficulty: "Medium", source: "LC 371", url: "https://leetcode.com/problems/sum-of-two-integers/" },
-        ],
-      },
     ],
   },
   {
@@ -511,6 +497,108 @@ export const DSA_PHASES = [
           { id: "dsa-p13t3-q3", title: "Linked List Random Node", difficulty: "Medium", source: "LC 382", url: "https://leetcode.com/problems/linked-list-random-node/" },
           { id: "dsa-p13t3-q4", title: "Implement Rand10() Using Rand7()", difficulty: "Medium", source: "LC 470", url: "https://leetcode.com/problems/implement-rand10-using-rand7/" },
           { id: "dsa-p13t3-q5", title: "Random Pick Index", difficulty: "Medium", source: "LC 398", url: "https://leetcode.com/problems/random-pick-index/" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "dsa-phase14",
+    title: "Sorting Algorithms",
+    icon: "ArrowUpDown",
+    color: "#0891B2",
+    topics: [
+      {
+        id: "dsa-p14t1",
+        title: "Basic Sorting",
+        details:
+          "Fundamental sorting algorithms: Bubble Sort, Selection Sort, Insertion Sort. Time complexities: O(n²) average/worst case. Insertion sort is efficient for small/nearly sorted arrays. Understanding these builds intuition for more advanced algorithms.",
+        problems: [
+          { id: "dsa-p14t1-q1", title: "Sort an Array", difficulty: "Medium", source: "LC 912", url: "https://leetcode.com/problems/sort-an-array/" },
+          { id: "dsa-p14t1-q2", title: "Sort Colors (Dutch National Flag)", difficulty: "Medium", source: "LC 75", url: "https://leetcode.com/problems/sort-colors/" },
+          { id: "dsa-p14t1-q3", title: "Insertion Sort List", difficulty: "Medium", source: "LC 147", url: "https://leetcode.com/problems/insertion-sort-list/" },
+        ],
+      },
+      {
+        id: "dsa-p14t2",
+        title: "Merge Sort & Quick Sort",
+        details:
+          "Divide and conquer sorting. Merge Sort: O(n log n) stable, uses extra space. Quick Sort: O(n log n) average, O(n²) worst, in-place. Partitioning is key for Quick Sort. Merge sort is preferred for linked lists.",
+        problems: [
+          { id: "dsa-p14t2-q1", title: "Sort an Array", difficulty: "Medium", source: "LC 912", url: "https://leetcode.com/problems/sort-an-array/" },
+          { id: "dsa-p14t2-q2", title: "Kth Largest Element in an Array", difficulty: "Medium", source: "LC 215", url: "https://leetcode.com/problems/kth-largest-element-in-an-array/" },
+          { id: "dsa-p14t2-q3", title: "Sort List", difficulty: "Medium", source: "LC 148", url: "https://leetcode.com/problems/sort-list/" },
+          { id: "dsa-p14t2-q4", title: "Largest Number", difficulty: "Medium", source: "LC 179", url: "https://leetcode.com/problems/largest-number/" },
+        ],
+      },
+      {
+        id: "dsa-p14t3",
+        title: "Heap Sort & Special Sorts",
+        details:
+          "Heap Sort: O(n log n) in-place using heap data structure. Counting Sort: O(n + k) for integers in range. Radix Sort: O(d × n) for integers. Bucket Sort: O(n + k) average. These are non-comparison sorts with linear time for specific data.",
+        problems: [
+          { id: "dsa-p14t3-q1", title: "Sort an Array", difficulty: "Medium", source: "LC 912", url: "https://leetcode.com/problems/sort-an-array/" },
+          { id: "dsa-p14t3-q2", title: "Maximum Gap", difficulty: "Hard", source: "LC 164", url: "https://leetcode.com/problems/maximum-gap/" },
+          { id: "dsa-p14t3-q3", title: "Wiggle Sort II", difficulty: "Medium", source: "LC 324", url: "https://leetcode.com/problems/wiggle-sort-ii/" },
+        ],
+      },
+      {
+        id: "dsa-p14t4",
+        title: "Custom Sorting",
+        details:
+          "Sorting with custom comparators. Sort by multiple criteria, sort strings, sort by frequency. Use comparator functions or transform keys. Key insight: sorting is often a preprocessing step for other algorithms.",
+        problems: [
+          { id: "dsa-p14t4-q1", title: "Relative Sort Array", difficulty: "Easy", source: "LC 1122", url: "https://leetcode.com/problems/relative-sort-array/" },
+          { id: "dsa-p14t4-q2", title: "Sort Array by Increasing Frequency", difficulty: "Easy", source: "LC 1636", url: "https://leetcode.com/problems/sort-array-by-increasing-frequency/" },
+          { id: "dsa-p14t4-q3", title: "Sort Characters By Frequency", difficulty: "Medium", source: "LC 451", url: "https://leetcode.com/problems/sort-characters-by-frequency/" },
+          { id: "dsa-p14t4-q4", title: "Custom Sort String", difficulty: "Medium", source: "LC 791", url: "https://leetcode.com/problems/custom-sort-string/" },
+          { id: "dsa-p14t4-q5", title: "Reorder Data in Log Files", difficulty: "Medium", source: "LC 937", url: "https://leetcode.com/problems/reorder-data-in-log-files/" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "dsa-phase15",
+    title: "Bit Manipulation",
+    icon: "Cpu",
+    color: "#DC2626",
+    topics: [
+      {
+        id: "dsa-p15t1",
+        title: "Basic Bit Operations",
+        details:
+          "AND, OR, XOR, NOT, left/right shift. XOR properties: a^a=0, a^0=a. Bit masking for subsets. Brian Kernighan's algorithm for counting set bits. Powers of 2 checks. Space-efficient flags and states.",
+        problems: [
+          { id: "dsa-p15t1-q1", title: "Single Number", difficulty: "Easy", source: "LC 136", url: "https://leetcode.com/problems/single-number/" },
+          { id: "dsa-p15t1-q2", title: "Number of 1 Bits", difficulty: "Easy", source: "LC 191", url: "https://leetcode.com/problems/number-of-1-bits/" },
+          { id: "dsa-p15t1-q3", title: "Counting Bits", difficulty: "Easy", source: "LC 338", url: "https://leetcode.com/problems/counting-bits/" },
+          { id: "dsa-p15t1-q4", title: "Missing Number", difficulty: "Easy", source: "LC 268", url: "https://leetcode.com/problems/missing-number/" },
+          { id: "dsa-p15t1-q5", title: "Reverse Bits", difficulty: "Easy", source: "LC 190", url: "https://leetcode.com/problems/reverse-bits/" },
+          { id: "dsa-p15t1-q6", title: "Sum of Two Integers", difficulty: "Medium", source: "LC 371", url: "https://leetcode.com/problems/sum-of-two-integers/" },
+        ],
+      },
+      {
+        id: "dsa-p15t2",
+        title: "Bit Tricks & Patterns",
+        details:
+          "Advanced bit manipulation patterns. Finding single element in array where others appear twice/thrice. Gray code, Hamming distance. Bit DP for subset problems. Using bits to represent state in DP.",
+        problems: [
+          { id: "dsa-p15t2-q1", title: "Single Number II", difficulty: "Medium", source: "LC 137", url: "https://leetcode.com/problems/single-number-ii/" },
+          { id: "dsa-p15t2-q2", title: "Single Number III", difficulty: "Medium", source: "LC 260", url: "https://leetcode.com/problems/single-number-iii/" },
+          { id: "dsa-p15t2-q3", title: "Hamming Distance", difficulty: "Easy", source: "LC 461", url: "https://leetcode.com/problems/hamming-distance/" },
+          { id: "dsa-p15t2-q4", title: "Total Hamming Distance", difficulty: "Medium", source: "LC 477", url: "https://leetcode.com/problems/total-hamming-distance/" },
+          { id: "dsa-p15t2-q5", title: "Gray Code", difficulty: "Medium", source: "LC 89", url: "https://leetcode.com/problems/gray-code/" },
+        ],
+      },
+      {
+        id: "dsa-p15t3",
+        title: "Bit DP & Subsets",
+        details:
+          "Using bits to represent subsets. Bitmask DP for problems with small input sizes. Generate all subsets using bit manipulation. Bit tricks for optimization problems.",
+        problems: [
+          { id: "dsa-p15t3-q1", title: "Subsets", difficulty: "Medium", source: "LC 78", url: "https://leetcode.com/problems/subsets/" },
+          { id: "dsa-p15t3-q2", title: "Subsets II", difficulty: "Medium", source: "LC 90", url: "https://leetcode.com/problems/subsets-ii/" },
+          { id: "dsa-p15t3-q3", title: "Partition Equal Subset Sum", difficulty: "Medium", source: "LC 416", url: "https://leetcode.com/problems/partition-equal-subset-sum/" },
+          { id: "dsa-p15t3-q4", title: "Smallest Sufficient Team", difficulty: "Hard", source: "LC 1125", url: "https://leetcode.com/problems/smallest-sufficient-team/" },
         ],
       },
     ],

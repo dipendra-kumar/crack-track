@@ -5,14 +5,14 @@ import {
   Circle, CircleDot, CircleCheckBig,
   Layers, Settings, Database, Network, Building2, FileText, Rocket,
   LayoutList, Hash, RotateCcw, Link, Rows3, GitFork, Mountain, Waypoints,
-  Lightbulb, Target, Puzzle, Calculator,
+  Lightbulb, Target, Puzzle, Calculator, ArrowUpDown, Cpu,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ICON_MAP = {
   Layers, Settings, Database, Network, Building2, FileText, Rocket,
   LayoutList, Hash, RotateCcw, Link, Rows3, GitFork, Mountain, Waypoints,
-  Search, Lightbulb, Target, Puzzle, Calculator,
+  Search, Lightbulb, Target, Puzzle, Calculator, ArrowUpDown, Cpu,
 };
 
 /*
@@ -42,6 +42,9 @@ const ROADMAP_LAYOUT = [
   // Row 6 — mastery
   { row: 6, col: 0, phaseId: "dsa-phase12" },   // Tries & Advanced Patterns
   { row: 6, col: 2, phaseId: "dsa-phase13" },   // Math & Geometry
+  // Row 7 — sorting & bit manipulation
+  { row: 7, col: 0, phaseId: "dsa-phase14" },   // Sorting Algorithms
+  { row: 7, col: 2, phaseId: "dsa-phase15" },   // Bit Manipulation
 ];
 
 // Connections: [fromIndex, toIndex] in the layout array
@@ -56,6 +59,8 @@ const CONNECTIONS = [
   [7, 10],          // Graphs → Greedy
   [9, 11], [10, 11], // DP → Advanced, Greedy → Advanced
   [9, 12], [10, 12], // DP → Math & Geometry, Greedy → Math & Geometry
+  [11, 13], [12, 13], // Advanced → Sorting, Math & Geometry → Sorting
+  [11, 14], [12, 14], // Advanced → Bit Manipulation, Math & Geometry → Bit Manipulation
 ];
 
 const DIFFICULTY_COLORS = {
